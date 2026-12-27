@@ -25,9 +25,11 @@ rules.forEach((code, i) => {
 });
 html = html.replace('<script src="director.js"></script>', () => '<script>\n' + director + '\n</script>');
 html = html.replace('<script src="core.js"></script>', () => '<script>\n' + core + '\n</script>');
-const bridgeUrl = String(process.env.PREP_BRIDGE_URL || '').trim().replace(/\/+$/, '');
-if (bridgeUrl) {
-  if (!/^https?:\/\//i.test(bridgeUrl)) throw new Error('PREP_BRIDGE_URL must start with http:// or https://');
+const bridgeRaw = String(process.env.PREP_BRIDGE_URL || '').trim();
+const sameOriginBridge = /^(same-origin|\/)$/i.test(bridgeRaw);
+const bridgeUrl = sameOriginBridge ? '' : bridgeRaw.replace(/\/+$/, '');
+if (bridgeUrl && !/^https?:\/\//i.test(bridgeUrl)) throw new Error('PREP_BRIDGE_URL must be http(s)://... or same-origin');
+if (sameOriginBridge || bridgeUrl) {
   const safeBridge = JSON.stringify(bridgeUrl).replace(/</g, '\\u003c');
   html = html.replace('<script src="ui.js"></script>', () => '<script>window.PREP_BRIDGE_URL = ' + safeBridge + ';</script>\n<script src="ui.js"></script>');
 }

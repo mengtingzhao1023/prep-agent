@@ -62,13 +62,14 @@ cp config.example.json config.json
 
 `services/bridge/config.json` 已被 `.gitignore` 忽略。不要在 Issue、PR 或截图里贴出自己的 Key。
 
-### C. 线上完整 AI 展示（服务端托管 Key）
+### C. ECS 线上完整 AI 展示（同域前端 + 服务端 Key）
 
-GitHub Pages 只托管静态前端；如果希望别人打开 Pages 就能点通 AI 理解档，需要额外部署带 HTTPS 的 Node 后端：
+GitHub 仓库保存前后端源码，GitHub Pages 做作品集/文档展示；线上可交互网站部署到 ECS：
 
-1. 按 [`deploy/README.md`](deploy/README.md) 在服务器上启动 `services/bridge/server.mjs`，把 Key 写入 `/etc/prep-agent.env`（`AI_API_KEY`）。
-2. 在 GitHub 仓库变量设置 `PREP_BRIDGE_URL=https://你的后端域名`，或直接打开 `https://mengtingzhao1023.github.io/prep-agent/?bridge=https://你的后端域名`。
-3. 服务器设置 `PUBLIC_DEMO=1`：只开放 AI 理解接口和状态查询，禁止前端修改模型配置、读取项目或使用 ComfyUI；并带按 IP 每小时限流与每日总请求上限。
+1. 按 [`deploy/README.md`](deploy/README.md) 在 ECS 上克隆仓库，执行 `PREP_BRIDGE_URL=same-origin node build.mjs` 构建同域前端。
+2. Nginx 托管 `site/`，并把 `/llm/` 与 `/health` 反代到本机 `127.0.0.1:8787` 的 Node 桥接。
+3. 把 `AI_API_KEY` 写入 ECS 的 `/etc/prep-agent.env`；设置 `PUBLIC_DEMO=1`，只开放 AI 接口并启用限流。
+4. 可选：如果还要让 GitHub Pages 直接调用后端，设置仓库变量 `PREP_BRIDGE_URL=https://你的后端域名`，或打开 `?bridge=https://你的后端域名`。
 
 ## 快速开始
 

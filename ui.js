@@ -21,8 +21,10 @@
       try { localStorage.setItem('prep-agent/bridge-url', url); } catch {}
       return url;
     }
-    const fromWindow = clean(window.PREP_BRIDGE_URL || '');
-    if (valid(fromWindow)) return fromWindow;
+    const fromWindowRaw = String(window.PREP_BRIDGE_URL ?? '').trim();
+    if (Object.prototype.hasOwnProperty.call(window, 'PREP_BRIDGE_URL') && (fromWindowRaw === '' || valid(clean(fromWindowRaw)))) {
+      return clean(fromWindowRaw);
+    }
     try {
       const saved = clean(localStorage.getItem('prep-agent/bridge-url') || '');
       if (valid(saved)) return saved;
@@ -2773,9 +2775,10 @@
     const m = String(e?.message || e || '');
     if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(m)) {
       const local = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/i.test(BRIDGE);
+      if (!BRIDGE) return '画布无法连接当前站点的 AI 后端（/llm/status）。请确认 ECS 上的 Node 服务已启动，且 Nginx 已把 /llm/ 与 /health 反向代理到 127.0.0.1:8787。';
       return local
         ? `画布无法连接本机桥接（${BRIDGE}）。请双击项目里的「启动预演室.cmd」，保留运行窗口。桥接已启动时，请检查浏览器的本地网络权限。无需重填密钥。`
-        : `画布无法连接线上演示后端（${BRIDGE}）。请确认演示后端已启动、使用 HTTPS，并已把当前 GitHub Pages 域名加入后端 ALLOWED_ORIGINS。`;
+        : `画布无法连接线上演示后端（${BRIDGE}）。请确认演示后端已启动、使用 HTTPS，并已把当前站点域名加入后端 ALLOWED_ORIGINS。`;
     }
     return m;
   }
