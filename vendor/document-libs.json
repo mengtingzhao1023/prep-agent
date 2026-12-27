@@ -1,0 +1,37 @@
+[
+  [
+    "js-yaml",
+    "5.6.0",
+    "dist/browser/js-yaml.umd.min.js",
+    "sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==",
+    "MIT"
+  ],
+  [
+    "exceljs",
+    "4.4.0",
+    "dist/exceljs.bare.min.js",
+    "sha512-XctvKaEMaj1Ii9oDOqbW/6e1gXknSY4g/aLCDicOXqBE4M0nRWkUu0PTp++UPNzoFY12BNHMfs/VadKIS6llvg==",
+    "MIT"
+  ],
+  [
+    "mammoth",
+    "1.13.1",
+    "mammoth.browser.min.js",
+    "sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==",
+    "BSD-2-Clause"
+  ],
+  [
+    "papaparse",
+    "5.7.1",
+    "papaparse.min.js",
+    "sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==",
+    "MIT"
+  ],
+  [
+    "diff",
+    "9.0.0",
+    "dist/diff.min.js",
+    "sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==",
+    "BSD-3-Clause"
+  ]
+]

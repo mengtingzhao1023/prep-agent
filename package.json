@@ -1,0 +1,16 @@
+{
+  "name": "prep-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "预演室 PreP Agent — 面向 AI 短剧的季 / 集 / 场 / 镜预演与制作核对工作台。离线规则引擎可独立运行，AI 理解档与 ComfyUI 出图采用 BYOK（自带 Key）。",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node tools/start-studio.mjs",
+    "check": "node tools/start-studio.mjs --check",
+    "test": "node tools/run-smoke-tests.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

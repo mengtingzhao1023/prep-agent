@@ -1,0 +1,1854 @@
+{
+  "schema": "prep-agent/character-proposals@1",
+  "generatedAt": "2026-11-26T03:08:29.142Z",
+  "coverage": "key-episodes",
+  "note": "5个主要角色的关键集样张；全量47角色待批量",
+  "characters": [
+    {
+      "id": "CH-01",
+      "name": "林晨",
+      "series": {
+        "coreTraits": [
+          {
+            "value": "冷静",
+            "evidence": [
+              "S01-01",
+              "S02-02",
+              "S34-01"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "执拗",
+            "evidence": [
+              "S02-02",
+              "S18-02",
+              "S34-02"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "警觉",
+            "evidence": [
+              "S01-02",
+              "S17-01"
+            ],
+            "confidence": 0.85
+          }
+        ],
+        "seriesArc": {
+          "value": "从查旧案、争一个本名的人，到把周屿、沈苓、小满、江岚的名字一个个写回档案，最后自己的本名页仍空白。",
+          "evidence": [
+            "S01-01",
+            "S34-03",
+            "S36-02"
+          ],
+          "confidence": 0.75
+        },
+        "relationships": [
+          {
+            "value": "苏婉的女儿",
+            "evidence": [
+              "S01-03",
+              "S24-01"
+            ],
+            "confidence": 0.95
+          },
+          {
+            "value": "江岚的室友",
+            "evidence": [
+              "S06-01",
+              "S19-01"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "小满的搭档",
+            "evidence": [
+              "S07-01",
+              "S09-03"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "老陈的下属/对手",
+            "evidence": [
+              "S18-02",
+              "S31-02"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "voice": {
+          "value": "短句为主，低声，停顿多；越接近真相越少解释。",
+          "evidence": [
+            "S01-01",
+            "S34-02"
+          ],
+          "confidence": 0.8
+        },
+        "locks": {
+          "mustKeep": "脸型、五官、身高、体态、肤色、年龄感",
+          "canChange": "发型、服装、配饰、情绪状态、湿/脏/伤",
+          "forbidden": "换脸、年龄漂移、体型变化、变成另一个人"
+        },
+        "desire": {
+          "value": "查清八年前旧案，找到父亲失踪的真相",
+          "evidence": [
+            "S01-02"
+          ],
+          "confidence": 0.75
+        },
+        "fear": {
+          "value": "自己也会变成档案里被抹掉的人",
+          "evidence": [
+            "S34-03"
+          ],
+          "confidence": 0.8
+        },
+        "identity": {
+          "age": {
+            "value": "24",
+            "evidence": [
+              "S24-02"
+            ],
+            "confidence": 0.9
+          },
+          "gender": {
+            "value": "女",
+            "evidence": [
+              "S24-02"
+            ],
+            "confidence": 0.95
+          },
+          "roleFunction": {
+            "value": "调查员 / 主角",
+            "evidence": [
+              "S01-01"
+            ],
+            "confidence": 0.85
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "EP01",
+          "state": {
+            "goal": {
+              "value": "进档案室查旧案",
+              "evidence": [
+                "S01-01",
+                "S01-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "克制、警觉，先观察再动作",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "审核记录为零；旧案指向周屿",
+              "evidence": [
+                "S01-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从被闸机拦下，到进入档案室",
+              "evidence": [
+                "S01-01",
+                "S01-02"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP01-L01",
+              "name": "办公",
+              "scenes": [
+                "S01-01",
+                "S01-02"
+              ],
+              "hair": "短黑发、耳侧碎发、小耳钉",
+              "costume": "灰蓝工装衬衫、深蓝直筒长裤、透明工牌卡套",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.65,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP12",
+          "state": {
+            "goal": {
+              "value": "核对旧合影与附件索引，确认苏婉、沈苓、周屿的关系",
+              "evidence": [
+                "S12-02",
+                "S12-03"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "克制、逼近，不逼母亲",
+              "evidence": [
+                "S12-04"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "旧合影里有年轻苏婉与沈苓；蓝雨鞋是旧物",
+              "evidence": [
+                "S12-03",
+                "S12-04"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从归还附件，到把三个名字并排",
+              "evidence": [
+                "S12-02",
+                "S12-03"
+              ],
+              "confidence": 0.75
+            }
+          },
+          "looks": [
+            {
+              "id": "EP12-L01",
+              "name": "旧库/苏婉家",
+              "scenes": [
+                "S12-02",
+                "S12-03",
+                "S12-04"
+              ],
+              "hair": "短黑发、耳侧碎发",
+              "costume": "灰蓝工装衬衫、深色长裤、工牌",
+              "evidence": [
+                "S12-02"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP24",
+          "state": {
+            "goal": {
+              "value": "确认母亲记忆与铁盒，接住她还能给出的东西",
+              "evidence": [
+                "S24-01",
+                "S24-03"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "压着难过，动作放轻",
+              "evidence": [
+                "S24-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "母亲会忘；冰箱便签写着“牵她左手”",
+              "evidence": [
+                "S24-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从被母亲叫小晨，到接过铁盒",
+              "evidence": [
+                "S24-01",
+                "S24-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP24-L01",
+              "name": "苏婉家",
+              "scenes": [
+                "S24-01",
+                "S24-02",
+                "S24-03"
+              ],
+              "hair": "短黑发、耳侧碎发",
+              "costume": "米灰针织上衣、深色长裤，不戴工牌",
+              "evidence": [
+                "S24-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP34",
+          "state": {
+            "goal": {
+              "value": "注销林辰副档，恢复林晨本名，并给周屿担保",
+              "evidence": [
+                "S34-01",
+                "S34-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "冷静到发狠，手不抖",
+              "evidence": [
+                "S34-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "林辰是系统副档；本名页空白；担保栏是周屿",
+              "evidence": [
+                "S34-01",
+                "S34-02"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从划掉林辰签名，到章落、影子剥离",
+              "evidence": [
+                "S34-02",
+                "S34-03"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP34-L01",
+              "name": "档案室夜",
+              "scenes": [
+                "S34-01",
+                "S34-02",
+                "S34-03"
+              ],
+              "hair": "短黑发、耳侧碎发",
+              "costume": "灰蓝工装衬衫，袖口卷起，旧工牌",
+              "evidence": [
+                "S34-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP36",
+          "state": {
+            "goal": {
+              "value": "把四个人的名字写回，完成第八分钟",
+              "evidence": [
+                "S36-01",
+                "S36-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "克制、疲惫、近乎平静",
+              "evidence": [
+                "S36-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "自己的头像空白，但别人的页可以恢复",
+              "evidence": [
+                "S36-02"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从给周屿、沈苓落章，到自己的名字仍无栏",
+              "evidence": [
+                "S36-01",
+                "S36-02"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP36-L01",
+              "name": "施工现场",
+              "scenes": [
+                "S35-03",
+                "S36-01",
+                "S36-02"
+              ],
+              "hair": "短黑发被风吹乱、耳侧碎发",
+              "costume": "深色外套、旧工牌、手上有灰",
+              "evidence": [
+                "S35-03"
+              ],
+              "confidence": 0.55,
+              "needsArt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-02",
+      "name": "小满",
+      "series": {
+        "coreTraits": [
+          {
+            "value": "直白",
+            "evidence": [
+              "S07-01",
+              "S07-02"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "警觉",
+            "evidence": [
+              "S07-01",
+              "S09-03"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "执拗",
+            "evidence": [
+              "S09-01",
+              "S22-02"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "seriesArc": {
+          "value": "从被外婆护着、被大人穿过身体的孩子，到在救助结果里被写回名字，最后被外婆重新抱住。",
+          "evidence": [
+            "S07-01",
+            "S22-02",
+            "S36-04"
+          ],
+          "confidence": 0.7
+        },
+        "relationships": [
+          {
+            "value": "魏外婆的外孙",
+            "evidence": [
+              "S07-01"
+            ],
+            "confidence": 0.95
+          },
+          {
+            "value": "林晨的搭档",
+            "evidence": [
+              "S07-02",
+              "S09-03"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "小禾的朋友",
+            "evidence": [
+              "S07-02"
+            ],
+            "confidence": 0.7
+          }
+        ],
+        "voice": {
+          "value": "短句，直接问，不绕弯；对大人不叫叔叔阿姨，先看姓名牌。",
+          "evidence": [
+            "S07-01",
+            "S22-03"
+          ],
+          "confidence": 0.8
+        },
+        "locks": {
+          "mustKeep": "脸型、身高、体态、年龄感、姓名牌",
+          "canChange": "发型、外套、画本、情绪状态",
+          "forbidden": "换脸、年龄漂移、变成成人"
+        },
+        "desire": {
+          "value": "让外婆重新看见自己，把林晨带进旧空间",
+          "evidence": [
+            "S09-02",
+            "S07-02"
+          ],
+          "confidence": 0.7
+        },
+        "fear": {
+          "value": "被大人穿过、被忘记",
+          "evidence": [
+            "S09-02",
+            "S36-04"
+          ],
+          "confidence": 0.75
+        },
+        "identity": {
+          "age": {
+            "value": "儿童（约7–9岁）",
+            "evidence": [
+              "S09-03"
+            ],
+            "confidence": 0.5
+          },
+          "gender": {
+            "value": "男",
+            "evidence": [
+              "S07-01"
+            ],
+            "confidence": 0.8
+          },
+          "roleFunction": {
+            "value": "旧空间引路的孩子 / 被遗漏的救助者",
+            "evidence": [
+              "S07-01",
+              "S22-02"
+            ],
+            "confidence": 0.8
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "EP07",
+          "state": {
+            "goal": {
+              "value": "确认林晨是不是可以带进旧空间的人",
+              "evidence": [
+                "S07-01",
+                "S07-02"
+              ],
+              "confidence": 0.8
+            },
+            "emotion": {
+              "value": "警觉、试探，先看工牌",
+              "evidence": [
+                "S07-01"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "旧门和厂房的位置；大人会在17:17停住",
+              "evidence": [
+                "S07-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从看工牌，到拉住林晨袖口",
+              "evidence": [
+                "S07-01",
+                "S07-02"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP07-L01",
+              "name": "幼儿园门口",
+              "scenes": [
+                "S07-01",
+                "S07-02",
+                "S07-03"
+              ],
+              "hair": "短发，别着姓名牌",
+              "costume": "幼儿园外套、画本、蜡笔",
+              "evidence": [
+                "S07-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP09",
+          "state": {
+            "goal": {
+              "value": "救外婆和卡在展架下的居民",
+              "evidence": [
+                "S09-01"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "急、直接，先动再想",
+              "evidence": [
+                "S09-01"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "大人会穿过自己；外婆看不见自己",
+              "evidence": [
+                "S09-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从顶肩推开外婆，到被林晨写下名字",
+              "evidence": [
+                "S09-01",
+                "S09-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP09-L01",
+              "name": "中庭",
+              "scenes": [
+                "S09-01",
+                "S09-02",
+                "S09-03"
+              ],
+              "hair": "短发，姓名牌歪了",
+              "costume": "幼儿园外套、手背有灰",
+              "evidence": [
+                "S09-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP22",
+          "state": {
+            "goal": {
+              "value": "让救助结果写上自己的名字",
+              "evidence": [
+                "S22-01",
+                "S22-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "期待、紧张，盯着章",
+              "evidence": [
+                "S22-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "自己是行动者，但行动者栏空白",
+              "evidence": [
+                "S22-01"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从看林晨推笔，到章落、姓名牌被扶正",
+              "evidence": [
+                "S22-02"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP22-L01",
+              "name": "社区",
+              "scenes": [
+                "S22-01",
+                "S22-02",
+                "S22-03"
+              ],
+              "hair": "短发，姓名牌",
+              "costume": "干净外套、画本",
+              "evidence": [
+                "S22-02"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP36",
+          "state": {
+            "goal": {
+              "value": "回到外婆身边",
+              "evidence": [
+                "S36-04"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "松下来，回头找林晨",
+              "evidence": [
+                "S36-04"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "林晨在玻璃边，但视线越不过去",
+              "evidence": [
+                "S36-04"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从被外婆抱住，到用手势回画",
+              "evidence": [
+                "S36-04"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP36-L01",
+              "name": "结尾",
+              "scenes": [
+                "S36-04",
+                "S36-05"
+              ],
+              "hair": "短发，姓名牌",
+              "costume": "幼儿园外套、画本",
+              "evidence": [
+                "S36-04"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-03",
+      "name": "老陈",
+      "series": {
+        "coreTraits": [
+          {
+            "value": "精明",
+            "evidence": [
+              "S01-01",
+              "S18-02"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "沉稳",
+            "evidence": [
+              "S01-01",
+              "S31-02"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "防备",
+            "evidence": [
+              "S18-02",
+              "S31-02"
+            ],
+            "confidence": 0.85
+          }
+        ],
+        "seriesArc": {
+          "value": "从按流程拦人、用林辰副档压住旧案，到在周屿担保栏签下自己、抱走沈苓的棉袄。",
+          "evidence": [
+            "S01-01",
+            "S31-02",
+            "S36-03"
+          ],
+          "confidence": 0.7
+        },
+        "relationships": [
+          {
+            "value": "林晨的上司",
+            "evidence": [
+              "S01-01"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "沈苓的旧同事",
+            "evidence": [
+              "S31-02"
+            ],
+            "confidence": 0.8
+          },
+          {
+            "value": "周屿的担保人",
+            "evidence": [
+              "S31-02",
+              "S34-02"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "voice": {
+          "value": "短句，程式化，避免直接回答；关键处停半拍。",
+          "evidence": [
+            "S01-01",
+            "S18-02"
+          ],
+          "confidence": 0.8
+        },
+        "locks": {
+          "mustKeep": "脸型、五官、身高、体态、年龄感、灰白鬓角",
+          "canChange": "夹克、衬衫、工牌、灰尘/疲惫",
+          "forbidden": "换脸、年龄漂移、变成年轻人"
+        },
+        "desire": {
+          "value": "压住旧案，保住位置",
+          "evidence": [
+            "S18-02",
+            "S31-02"
+          ],
+          "confidence": 0.7
+        },
+        "fear": {
+          "value": "旧案翻出、自己脚下无影",
+          "evidence": [
+            "S31-02"
+          ],
+          "confidence": 0.75
+        },
+        "identity": {
+          "age": {
+            "value": "中年",
+            "evidence": [
+              "S01-01"
+            ],
+            "confidence": 0.45
+          },
+          "gender": {
+            "value": "男",
+            "evidence": [
+              "S01-01"
+            ],
+            "confidence": 0.4
+          },
+          "roleFunction": {
+            "value": "档案公司主管 / 旧案知情者 / 担保人",
+            "evidence": [
+              "S01-01",
+              "S31-02"
+            ],
+            "confidence": 0.8
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "EP01",
+          "state": {
+            "goal": {
+              "value": "把林晨放进闸机，留住补录表",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "程式化、审视，避免冲突",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "知道林晨的记录有问题",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.75
+            },
+            "arcBeat": {
+              "value": "从递补录表，到把表留在手里",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP01-L01",
+              "name": "办公",
+              "scenes": [
+                "S01-01"
+              ],
+              "hair": "短侧分、鬓角少量灰白",
+              "costume": "深灰夹克、浅灰衬衫、胸前工牌",
+              "evidence": [
+                "S01-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP18",
+          "state": {
+            "goal": {
+              "value": "压住预录招聘页与临时答辩",
+              "evidence": [
+                "S18-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "防备、避免对视",
+              "evidence": [
+                "S18-02"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "招聘与入职是系统预录",
+              "evidence": [
+                "S18-01",
+                "S18-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从按停打印机，到把笔推回",
+              "evidence": [
+                "S18-02"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP18-L01",
+              "name": "人事档案室",
+              "scenes": [
+                "S18-02",
+                "S18-03"
+              ],
+              "hair": "短侧分、灰白鬓角",
+              "costume": "深灰夹克、浅灰衬衫、工牌",
+              "evidence": [
+                "S18-02"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP31",
+          "state": {
+            "goal": {
+              "value": "面对旧录像与沈苓确认页，决定签不签",
+              "evidence": [
+                "S31-02"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "僵住、克制，手悬在纸上",
+              "evidence": [
+                "S31-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "自己当年在场；脚下没有影子",
+              "evidence": [
+                "S31-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从握笔悬空，到翻出周屿担保栏",
+              "evidence": [
+                "S31-02",
+                "S31-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP31-L01",
+              "name": "会议室",
+              "scenes": [
+                "S31-01",
+                "S31-02",
+                "S31-03"
+              ],
+              "hair": "短侧分、灰白鬓角",
+              "costume": "旧夹克、袖口磨白、工牌",
+              "evidence": [
+                "S31-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP34",
+          "state": {
+            "goal": {
+              "value": "阻止林晨注销林辰，最后松手",
+              "evidence": [
+                "S34-02"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "紧绷、最后完全松手",
+              "evidence": [
+                "S34-02"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "副档与周屿担保的关系",
+              "evidence": [
+                "S34-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从抓住手腕，到松手让章落下",
+              "evidence": [
+                "S34-02"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP34-L01",
+              "name": "档案室",
+              "scenes": [
+                "S34-01",
+                "S34-02",
+                "S34-03"
+              ],
+              "hair": "短侧分、灰白鬓角",
+              "costume": "深灰夹克、衬衫、旧工牌",
+              "evidence": [
+                "S34-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP36",
+          "state": {
+            "goal": {
+              "value": "把棉袄送回，走进反光",
+              "evidence": [
+                "S36-03"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "疲惫、放下",
+              "evidence": [
+                "S36-03"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "沈苓与周屿在门内；自己的影子留在墙上",
+              "evidence": [
+                "S36-03"
+              ],
+              "confidence": 0.75
+            },
+            "arcBeat": {
+              "value": "从摸棉袄领口，到抱衣按墙进入",
+              "evidence": [
+                "S36-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP36-L01",
+              "name": "工地",
+              "scenes": [
+                "S36-01",
+                "S36-02",
+                "S36-03"
+              ],
+              "hair": "短侧分、灰白鬓角、沾灰",
+              "costume": "深灰外套、抱旧棉袄",
+              "evidence": [
+                "S36-03"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-04",
+      "name": "苏婉",
+      "series": {
+        "coreTraits": [
+          {
+            "value": "温和",
+            "evidence": [
+              "S01-03",
+              "S24-02"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "克制",
+            "evidence": [
+              "S01-03",
+              "S12-04"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "执拗",
+            "evidence": [
+              "S03-01",
+              "S24-03"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "seriesArc": {
+          "value": "从隐瞒旧案、用汤碗压住拓片，到记忆衰退、最终在围挡外认不出女儿。",
+          "evidence": [
+            "S01-03",
+            "S24-02",
+            "S35-03"
+          ],
+          "confidence": 0.75
+        },
+        "relationships": [
+          {
+            "value": "林晨的母亲",
+            "evidence": [
+              "S01-03",
+              "S24-01"
+            ],
+            "confidence": 0.95
+          },
+          {
+            "value": "周屿与沈苓的旧识",
+            "evidence": [
+              "S12-03",
+              "S20-02"
+            ],
+            "confidence": 0.8
+          },
+          {
+            "value": "老陈的旧同事",
+            "evidence": [
+              "S31-02"
+            ],
+            "confidence": 0.6
+          }
+        ],
+        "voice": {
+          "value": "短句，家常，先问吃了没；被追问时用“汤要洒了”挡回去。",
+          "evidence": [
+            "S01-03",
+            "S03-01"
+          ],
+          "confidence": 0.8
+        },
+        "locks": {
+          "mustKeep": "脸型、五官、身高、体态、年龄感、低束发",
+          "canChange": "针织衫、围裙、便签、记忆状态",
+          "forbidden": "换脸、年龄漂移、变年轻"
+        },
+        "desire": {
+          "value": "护住女儿，守住旧案",
+          "evidence": [
+            "S01-03",
+            "S24-03"
+          ],
+          "confidence": 0.75
+        },
+        "fear": {
+          "value": "女儿重蹈旧路，自己先忘记",
+          "evidence": [
+            "S24-02"
+          ],
+          "confidence": 0.8
+        },
+        "identity": {
+          "age": {
+            "value": "中年偏上",
+            "evidence": [
+              "S01-03"
+            ],
+            "confidence": 0.4
+          },
+          "gender": {
+            "value": "女",
+            "evidence": [
+              "S01-03"
+            ],
+            "confidence": 0.95
+          },
+          "roleFunction": {
+            "value": "母亲 / 旧案签署人",
+            "evidence": [
+              "S01-03",
+              "S12-04"
+            ],
+            "confidence": 0.9
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "EP01",
+          "state": {
+            "goal": {
+              "value": "护住女儿，不让旧案进屋",
+              "evidence": [
+                "S01-03"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "惊、压住，手停在桌沿",
+              "evidence": [
+                "S01-03"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "周屿的名字；旧案不能提",
+              "evidence": [
+                "S01-03"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从端汤走近，到碗碎、汤流过姓名栏",
+              "evidence": [
+                "S01-03"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP01-L01",
+              "name": "居家",
+              "scenes": [
+                "S01-03"
+              ],
+              "hair": "黑发后夹、低束",
+              "costume": "米灰针织上衣、深绿围裙",
+              "evidence": [
+                "S01-03"
+              ],
+              "confidence": 0.65,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP12",
+          "state": {
+            "goal": {
+              "value": "确认旧合影与蓝雨鞋，决定说不说",
+              "evidence": [
+                "S12-04"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "手停、回避，先翻扣照片",
+              "evidence": [
+                "S12-04"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "旧合影里有年轻的自己与沈苓",
+              "evidence": [
+                "S12-03",
+                "S12-04"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从翻扣照片，到重新翻正",
+              "evidence": [
+                "S12-04"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP12-L01",
+              "name": "苏婉家",
+              "scenes": [
+                "S12-04"
+              ],
+              "hair": "黑发后夹、低束",
+              "costume": "米灰针织上衣、深绿围裙",
+              "evidence": [
+                "S12-04"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP24",
+          "state": {
+            "goal": {
+              "value": "在忘记前把铁盒交给女儿",
+              "evidence": [
+                "S24-02",
+                "S24-03"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "慌、抱紧，又松开",
+              "evidence": [
+                "S24-03"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "自己会忘；便签写着“牵她左手”",
+              "evidence": [
+                "S24-02"
+              ],
+              "confidence": 0.9
+            },
+            "arcBeat": {
+              "value": "从叫小晨，到交出铁盒",
+              "evidence": [
+                "S24-01",
+                "S24-03"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP24-L01",
+              "name": "记忆衰退",
+              "scenes": [
+                "S24-01",
+                "S24-02",
+                "S24-03"
+              ],
+              "hair": "黑发后夹、低束，略乱",
+              "costume": "家居外套、围裙、手边铁盒",
+              "evidence": [
+                "S24-02"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP30",
+          "state": {
+            "goal": {
+              "value": "回应对讲机，写下“小晨”",
+              "evidence": [
+                "S30-01",
+                "S30-02"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "记忆断裂、努力集中",
+              "evidence": [
+                "S30-02"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "只记得“小晨”，写不出“晨”",
+              "evidence": [
+                "S30-02"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从停在回话键，到写不出晨字",
+              "evidence": [
+                "S30-01",
+                "S30-02"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP30-L01",
+              "name": "餐桌",
+              "scenes": [
+                "S30-01",
+                "S30-02",
+                "S30-03"
+              ],
+              "hair": "黑发后夹、低束",
+              "costume": "米灰针织上衣、深绿围裙",
+              "evidence": [
+                "S30-02"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP35",
+          "state": {
+            "goal": {
+              "value": "给女儿送汤，像对帮忙的人道别",
+              "evidence": [
+                "S35-03"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "礼貌、陌生，认不出",
+              "evidence": [
+                "S35-03"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "认不出林晨；只当是帮忙的人",
+              "evidence": [
+                "S35-03"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从叫不出名，到替她拉好拉链",
+              "evidence": [
+                "S35-01",
+                "S35-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP35-L01",
+              "name": "工地",
+              "scenes": [
+                "S35-01",
+                "S35-03"
+              ],
+              "hair": "黑发后夹、低束",
+              "costume": "深色外套、保温桶",
+              "evidence": [
+                "S35-03"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH-05",
+      "name": "江岚",
+      "series": {
+        "coreTraits": [
+          {
+            "value": "体贴",
+            "evidence": [
+              "S06-01",
+              "S12-01"
+            ],
+            "confidence": 0.85
+          },
+          {
+            "value": "直接",
+            "evidence": [
+              "S06-02",
+              "S33-01"
+            ],
+            "confidence": 0.8
+          },
+          {
+            "value": "警觉",
+            "evidence": [
+              "S22-04",
+              "S33-01"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "seriesArc": {
+          "value": "从收留林晨、给她备用钥匙，到发现自己也在被抹除，最后提着旧玄关灯站到她身边。",
+          "evidence": [
+            "S06-01",
+            "S22-04",
+            "S36-05"
+          ],
+          "confidence": 0.7
+        },
+        "relationships": [
+          {
+            "value": "林晨的室友",
+            "evidence": [
+              "S06-01",
+              "S19-01"
+            ],
+            "confidence": 0.9
+          },
+          {
+            "value": "母亲的联系人（已打不通）",
+            "evidence": [
+              "S33-01"
+            ],
+            "confidence": 0.75
+          },
+          {
+            "value": "短暂照看小满",
+            "evidence": [
+              "S31-01"
+            ],
+            "confidence": 0.6
+          }
+        ],
+        "voice": {
+          "value": "直接、生活化，先递东西再问；不解释太多。",
+          "evidence": [
+            "S06-01",
+            "S33-01"
+          ],
+          "confidence": 0.8
+        },
+        "locks": {
+          "mustKeep": "脸型、五官、身高、体态、年龄感",
+          "canChange": "发型、家居服、拖鞋、灯/钥匙",
+          "forbidden": "换脸、年龄漂移、变成另一个人"
+        },
+        "desire": {
+          "value": "被看见、被记得",
+          "evidence": [
+            "S22-04",
+            "S33-01"
+          ],
+          "confidence": 0.8
+        },
+        "fear": {
+          "value": "像照片一样淡掉",
+          "evidence": [
+            "S22-04"
+          ],
+          "confidence": 0.8
+        },
+        "identity": {
+          "age": {
+            "value": "青年",
+            "evidence": [
+              "S06-01"
+            ],
+            "confidence": 0.4
+          },
+          "gender": {
+            "value": "女",
+            "evidence": [
+              "S06-01"
+            ],
+            "confidence": 0.7
+          },
+          "roleFunction": {
+            "value": "室友 / 被抹除者",
+            "evidence": [
+              "S06-01",
+              "S22-04"
+            ],
+            "confidence": 0.8
+          }
+        }
+      },
+      "episodes": [
+        {
+          "id": "EP06",
+          "state": {
+            "goal": {
+              "value": "收留林晨，把备用钥匙给她",
+              "evidence": [
+                "S06-01",
+                "S06-03"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "轻松、试探，先递灯罩",
+              "evidence": [
+                "S06-01"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "林晨没地方去",
+              "evidence": [
+                "S06-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从门链绷住，到钥匙落稳",
+              "evidence": [
+                "S06-01",
+                "S06-03"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP06-L01",
+              "name": "居家",
+              "scenes": [
+                "S06-01",
+                "S06-02",
+                "S06-03"
+              ],
+              "hair": "低束、碎发",
+              "costume": "家居卫衣、拖鞋",
+              "evidence": [
+                "S06-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP12",
+          "state": {
+            "goal": {
+              "value": "陪林晨核附件与旧合影",
+              "evidence": [
+                "S12-01",
+                "S12-02"
+              ],
+              "confidence": 0.85
+            },
+            "emotion": {
+              "value": "稳、照看，先把饭推过去",
+              "evidence": [
+                "S12-01"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "旧合影里有年轻苏婉",
+              "evidence": [
+                "S12-02"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从端饭，到扶平照片卷角",
+              "evidence": [
+                "S12-01",
+                "S12-03"
+              ],
+              "confidence": 0.8
+            }
+          },
+          "looks": [
+            {
+              "id": "EP12-L01",
+              "name": "公寓/旧库",
+              "scenes": [
+                "S12-01",
+                "S12-02",
+                "S12-03",
+                "S12-05"
+              ],
+              "hair": "低束、碎发",
+              "costume": "家居卫衣、外套、拖鞋",
+              "evidence": [
+                "S12-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP22",
+          "state": {
+            "goal": {
+              "value": "让物业看见自己，确认租约上的名字",
+              "evidence": [
+                "S22-04"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "压着不安，端汤开口",
+              "evidence": [
+                "S22-04"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "物业看不见自己；照片里的脸在淡",
+              "evidence": [
+                "S22-04"
+              ],
+              "confidence": 0.9
+            },
+            "arcBeat": {
+              "value": "从端汤开口，到照片里脸淡去",
+              "evidence": [
+                "S22-04"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP22-L01",
+              "name": "公寓",
+              "scenes": [
+                "S22-04",
+                "S22-05"
+              ],
+              "hair": "低束、碎发",
+              "costume": "家居服、围裙、端汤",
+              "evidence": [
+                "S22-04"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP33",
+          "state": {
+            "goal": {
+              "value": "打给母亲，确认自己还被记得",
+              "evidence": [
+                "S33-01"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "试探、失落，立刻改口",
+              "evidence": [
+                "S33-01"
+              ],
+              "confidence": 0.85
+            },
+            "knowledge": {
+              "value": "母亲听不出她；自己也在被抹除",
+              "evidence": [
+                "S33-01"
+              ],
+              "confidence": 0.85
+            },
+            "arcBeat": {
+              "value": "从叫妈，到说打错了",
+              "evidence": [
+                "S33-01"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP33-L01",
+              "name": "公共层",
+              "scenes": [
+                "S33-01",
+                "S33-03"
+              ],
+              "hair": "低束、碎发",
+              "costume": "家居外套、拖鞋、手机",
+              "evidence": [
+                "S33-01"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        },
+        {
+          "id": "EP36",
+          "state": {
+            "goal": {
+              "value": "走到林晨身边",
+              "evidence": [
+                "S36-05"
+              ],
+              "confidence": 0.9
+            },
+            "emotion": {
+              "value": "平静、陪伴",
+              "evidence": [
+                "S36-05"
+              ],
+              "confidence": 0.8
+            },
+            "knowledge": {
+              "value": "林晨也快被抹掉",
+              "evidence": [
+                "S36-05"
+              ],
+              "confidence": 0.8
+            },
+            "arcBeat": {
+              "value": "从提旧玄关灯，到并肩站",
+              "evidence": [
+                "S36-05"
+              ],
+              "confidence": 0.85
+            }
+          },
+          "looks": [
+            {
+              "id": "EP36-L01",
+              "name": "结尾",
+              "scenes": [
+                "S36-05"
+              ],
+              "hair": "低束、碎发",
+              "costume": "深色外套、旧玄关灯",
+              "evidence": [
+                "S36-05"
+              ],
+              "confidence": 0.6,
+              "needsArt": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

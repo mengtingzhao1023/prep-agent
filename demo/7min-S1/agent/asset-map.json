@@ -1,0 +1,16 @@
+{
+  "schema": "prep-agent/asset-map@1",
+  "note": "EP01 可拍样本：空间与人物参考图按资产 ID 绑定；LOC-02/03 为现有公司场景图的近似机位，换机位需替换。",
+  "assets": [
+    {"id": "CH-01", "file": "assets/characters/CH-01.jpg"},
+    {"id": "CH-03", "file": "assets/characters/CH-03.jpg"},
+    {"id": "CH-04", "file": "assets/characters/CH-04.jpg"},
+    {"id": "CH-07", "file": "assets/characters/CH-07.jpg"},
+    {"id": "CH-08", "file": "assets/characters/CH-08.jpg"},
+    {"id": "CH-09", "file": "assets/characters/CH-09.jpg"},
+    {"id": "CH-15", "file": "assets/characters/CH-15.jpg"},
+    {"id": "LOC-01", "file": "assets/locations/LOC-01.jpg"},
+    {"id": "LOC-02", "file": "assets/locations/LOC-02.jpg"},
+    {"id": "LOC-03", "file": "assets/locations/LOC-03.jpg"}
+  ]
+}

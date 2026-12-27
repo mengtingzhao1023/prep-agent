@@ -1,0 +1,79 @@
+# secrets and local-only configuration
+services/bridge/config.json
+services/bridge/config.local.json
+services/bridge/config.7min.example.json
+.env
+.env.*
+!.env.example
+services/bridge/llm-debug.txt
+
+# local runtime data
+services/bridge/runs/
+services/bridge/projects/
+services/bridge/out/
+services/bridge/tmp/
+services/bridge/*.log
+services/bridge/workflows/_test_user.json
+services/bridge/workflows/user_*.json
+
+# backups / build cache
+_bak/
+node_modules/
+out/
+tmp/
+*.log
+*.bak
+*.bak-*
+*.prep-backup
+*.prep-stage
+*.zip
+
+# root working files and old exports
+/preview*.png
+/YZ-*.png
+/_qwen_*.png
+/_*.json
+/comparison_assets/
+/comparison_draft.xml
+/六方案实测_*
+/四方案实测_*
+/五方案实测_*
+/提示词实测_*
+/本地项目文件夹.md
+/产品化实施计划.md
+/角色分级与参考图策略.md
+/角色提案_5人样张.md
+/接入与项目结构.md
+/生成服务与成本.md
+/提示词层与生成层分离.md
+/AGENTS.md
+/NOTES.md
+/启动预演室.cmd
+/预演室_单文件版_*.html
+
+# internal audit documents and private acceptance samples
+/docs/TASK-*.md
+/docs/REPORT-*.md
+/docs/P0_*.md
+/docs/P0.*.md
+/docs/A5-*.zip
+/docs/验收样例/
+
+# internal helper scripts; only public entry points are tracked
+/scripts/
+/tools/*
+!/tools/start-studio.mjs
+!/tools/run-smoke-tests.mjs
+
+# keep only the stable core test suite in the public repo
+/services/bridge/test/*
+!/services/bridge/test/compile-test.mjs
+!/services/bridge/test/director-test.mjs
+!/services/bridge/test/lint-test.mjs
+!/services/bridge/test/micro-expression-test.mjs
+!/services/bridge/test/production-userflow-fixes-test.mjs
+!/services/bridge/test/production-records-test.mjs
+!/services/bridge/test/revisions-test.mjs
+!/services/bridge/test/scene-state-test.mjs
+!/services/bridge/test/spatial-test.mjs
+!/services/bridge/test/shot-reference-test.mjs

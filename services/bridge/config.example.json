@@ -1,0 +1,55 @@
+﻿{
+  "port": 8787,
+  "provider": "comfyui",
+  "comfyUrl": "",
+  "apiPrefix": "",
+  "headers": {},
+  "workflow": "workflows/qwen_image_21_edit_api.json",
+  "mapping": {
+    "prompt": { "node": "6", "field": "prompt" },
+    "negative": { "node": "6", "field": "negative_prompt" },
+    "width": { "node": "7", "field": "width" },
+    "height": { "node": "7", "field": "height" },
+    "seed": { "node": "9", "field": "seed" },
+    "prefix": { "node": "11", "field": "filename_prefix" },
+    "images": ["1", "2"]
+  },
+  "workflow1": "workflows/qwen_image_21_edit1_api.json",
+  "mapping1": {
+    "prompt": { "node": "6", "field": "prompt" },
+    "negative": { "node": "6", "field": "negative_prompt" },
+    "width": { "node": "7", "field": "width" },
+    "height": { "node": "7", "field": "height" },
+    "seed": { "node": "9", "field": "seed" },
+    "prefix": { "node": "11", "field": "filename_prefix" },
+    "images": ["1"]
+  },
+  "workflowT2I": "workflows/qwen_image_21_t2i_api.json",
+  "mappingT2I": {
+    "prompt": { "node": "4", "field": "prompt" },
+    "negative": { "node": "4", "field": "negative_prompt" },
+    "width": { "node": "5", "field": "width" },
+    "height": { "node": "5", "field": "height" },
+    "seed": { "node": "7", "field": "seed" },
+    "prefix": { "node": "9", "field": "filename_prefix" },
+    "images": []
+  },
+  "workflow4": "workflows/qwen_image_21_edit4_api.json",
+  "mapping4": {
+    "prompt": { "node": "6", "field": "prompt" },
+    "negative": { "node": "6", "field": "negative_prompt" },
+    "width": { "node": "7", "field": "width" },
+    "height": { "node": "7", "field": "height" },
+    "seed": { "node": "9", "field": "seed" },
+    "prefix": { "node": "11", "field": "filename_prefix" },
+    "images": ["1", "2", "12", "13"]
+  },
+  "llm": {
+    "baseUrl": "https://api.deepseek.com/v1",
+    "apiKey": "",
+    "model": "deepseek-v4-flash",
+    "temperature": 0.2
+  },
+  "timeoutSec": 900,
+  "outDir": "out"
+}

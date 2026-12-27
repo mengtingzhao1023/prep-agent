@@ -1,0 +1,176 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen-image-2.1-turbo-int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl/qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "339": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "166": {
+    "class_type": "Power Lora Loader (rgthree)",
+    "inputs": {
+      "model": [
+        "339",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "lora_1": {
+        "on": true,
+        "lora": "Qwen-image-2.1/Qwen2.1 一致性无偏移_GH_V1.0.safetensors",
+        "strength": 0.5,
+        "strengthTwo": null
+      }
+    }
+  },
+  "54": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "EP01_20261119/ep01_gate_reader_original_crop.png"
+    }
+  },
+  "127": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "EP01_20261119/ep01_opening_ref_02.png"
+    }
+  },
+  "125": {
+    "class_type": "TextEncodeQwenImage21GH",
+    "inputs": {
+      "clip": [
+        "166",
+        1
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image_01": [
+        "54",
+        0
+      ],
+      "image_02": [
+        "127",
+        0
+      ],
+      "prompt": "图1是从已确认公司入口照片中取出的原闸机读卡器近景。严格保留图1的同一个不锈钢闸机、黑色斜面读卡区、原玻璃门、金属边缘、柜台和背景的相对尺寸、位置、透视与照明，不重新设计闸机，不移动或单独放大任何物件。只加入一次清楚的刷卡动作起始状态：一名穿图2同款灰色衬衫的年轻东亚女性的右前臂从画面左下方自然伸入，她的右手拇指和食指轻夹一张标准工牌的短边，将卡片平放接触在原黑色斜面读卡区中心。卡片尺寸为普通银行卡大小，宽度约为原读卡区宽度的一半，不画成大纸张。卡片接触斜面，不悬空，手掌不穿金属，手指自然五根。工牌是白灰底，带同一女主的小证件照，不要求可读文字。只露出一只自然的右手及卷到前臂的灰衬衫袖口，不出现人物脸和额外手臂，不复制图2三视图。右侧这台读卡器原指示条显示拒绝红灯，玻璃闸门保持关闭。写实摄影、冷白室内灯、自然皮肤与金属反光，横屏16:9单幅动作特写，无字幕和水印。",
+      "negative_prompt": "",
+      "latent_width": 1536,
+      "latent_height": 864,
+      "mode": "填充",
+      "ref_image_size": "自动"
+    }
+  },
+  "60": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "62": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "166",
+        0
+      ],
+      "positive": [
+        "125",
+        0
+      ],
+      "negative": [
+        "125",
+        1
+      ],
+      "cfg": 1
+    }
+  },
+  "67": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 202611190104
+    }
+  },
+  "353": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.978453, 0.954180, 0.926626, 0.895080, 0.845148, 0.704534, 0.414568, 0.150000, 0"
+    }
+  },
+  "70": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "67",
+        0
+      ],
+      "guider": [
+        "62",
+        0
+      ],
+      "sampler": [
+        "60",
+        0
+      ],
+      "sigmas": [
+        "353",
+        0
+      ],
+      "latent_image": [
+        "125",
+        2
+      ]
+    }
+  },
+  "69": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "70",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "64": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "69",
+        0
+      ],
+      "filename_prefix": "EP01_OPEN18_01A1_KF_V01"
+    }
+  }
+}

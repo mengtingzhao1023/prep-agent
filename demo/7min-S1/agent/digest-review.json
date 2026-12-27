@@ -1,0 +1,445 @@
+{
+  "__meta": {
+    "superseded": 109,
+    "supersededFile": "digest-review-legacy-109.json",
+    "digestHash": "1ceea2h1ca4e2",
+    "schema": "prep-agent/digest-review@2",
+    "migratedAt": "2026-12-07T13:27:55.924Z"
+  },
+  "premise": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "themes.ha60c13": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "themes.h2349c1": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "themes.hed20b9": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "themes.ha0729a": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.林晨.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.林晨.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.林晨.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.小满.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.小满.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.小满.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.老陈.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.老陈.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.老陈.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.苏婉.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.苏婉.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.苏婉.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.江岚.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.江岚.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.江岚.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.魏外婆.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.魏外婆.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.魏外婆.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.周屿.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.周屿.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.周屿.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.保安.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.保安.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.保安.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.沈苓.arc": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.沈苓.relationships": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "characters.沈苓.visualMotifs": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.1.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.1.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.2.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.2.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.3.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.3.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.4.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.4.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.5.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.5.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.6.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.6.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.7.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.7.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.8.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.8.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.9.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.9.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.10.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.10.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.11.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.11.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.12.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.12.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.13.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.13.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.14.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.14.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.15.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.15.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.16.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.16.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.17.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.17.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.18.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.18.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.19.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.19.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.20.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.20.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.21.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.21.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.22.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.22.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.23.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.23.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.24.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.24.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.25.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.25.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.26.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.26.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.27.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.27.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.28.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.28.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.29.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.29.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.30.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.30.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.31.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.31.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.32.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.32.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.33.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.33.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.34.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.34.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.35.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.35.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.36.function": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "episodeMap.36.turn": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "productionRisks.he74938": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "productionRisks.h60703b": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "productionRisks.h9f2d32": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "productionRisks.h06acf3": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  },
+  "productionRisks.h1097c7": {
+    "status": "approved",
+    "at": "2026-12-07T15:15:09.305Z"
+  }
+}

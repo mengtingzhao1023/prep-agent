@@ -1,0 +1,43 @@
+[
+  {
+    "id": "B-mwx6v4qu",
+    "jobId": "job_mwx6sayq_9b1h",
+    "status": "done",
+    "total": 2,
+    "done": 2,
+    "createdAt": "2026-11-26T06:45:58.854Z",
+    "errors": [],
+    "items": [
+      {
+        "id": "S01-01-S01-A",
+        "file": "out\\S01-01-S01-A.png",
+        "promptId": "dd99b46a-9261-4a8b-a36d-0988847e31b4",
+        "seed": 324700557,
+        "remote": "S01-01-S01-A_00003_.png",
+        "shotId": "S01-01-S01",
+        "kind": "A"
+      },
+      {
+        "id": "S01-01-S01-B",
+        "file": "out\\S01-01-S01-B.png",
+        "promptId": "d4eb3a27-193d-48d1-9bdf-a33ad64cd63f",
+        "seed": 2016611636,
+        "remote": "S01-01-S01-B_00003_.png",
+        "shotId": "S01-01-S01",
+        "kind": "B"
+      }
+    ],
+    "queue": [
+      {
+        "id": "S01-01-S01-A",
+        "shot": "S01-01-S01",
+        "kind": "A"
+      },
+      {
+        "id": "S01-01-S01-B",
+        "shot": "S01-01-S01",
+        "kind": "B"
+      }
+    ]
+  }
+]
