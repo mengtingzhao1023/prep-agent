@@ -3139,7 +3139,7 @@
       if (!$('#llmBase')) return;
       if (!j || j.error) { llmStatusText('桥接没有启动，或 /llm/status 不可用', true); return; }
       llmLastStatus = j;
-      llmServerManaged = !!(j.keyManagedByServer || (j.publicDemo && j.hasKey));
+      llmServerManaged = !!(j.keyManagedByServer || j.publicDemo);
       $('#llmBase').value = j.baseUrl || 'https://api.deepseek.com/v1';
       $('#llmModel').value = j.model || 'deepseek-chat';
       ready();
@@ -3154,7 +3154,7 @@
         const keyInput = $('#llmKey');
         if (keyInput) keyInput.placeholder = '服务端托管，无需填写';
         const limit = j.rateLimitPerHour ? ` · 限流 ${j.rateLimitPerHour} 次/小时` : '';
-        llmStatusText(`公开演示 · 服务端 Key 已就绪 · ${j.model || ''}${limit}`, false);
+        llmStatusText(j.hasKey ? `公开演示 · 服务端 Key 已就绪 · ${j.model || ''}${limit}` : '公开演示 · 服务端未配置 AI_API_KEY', !j.hasKey);
       } else {
         $('#studioConfig').open = !j.hasKey;
         llmStatusText(j.hasKey ? '已保存 Key · ' + (j.model || '') : '还没有 Key，填一个再测试', !j.hasKey);

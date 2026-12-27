@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: prep-agent-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: ALLOWED_ORIGINS
+        value: https://mengtingzhao1023.github.io
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com/v1
+      - key: LLM_MODEL
+        value: deepseek-v4-flash
+      - key: LLM_RATE_LIMIT_PER_HOUR
+        value: "60"
+      - key: LLM_DAILY_REQUESTS
+        value: "400"
+      # 不要填写 value：在 Render 控制台手动设置，sync: false 表示不写入仓库
+      - key: AI_API_KEY
+        sync: false

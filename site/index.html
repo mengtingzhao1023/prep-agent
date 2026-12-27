@@ -1395,7 +1395,7 @@ pre.prompt.flash{border-color:#c98a00!important;box-shadow:0 0 0 3px #fef3c7!imp
       <div class="engine-note">本地解析剧本，模型生成并复核资产。确认设定后制作分镜。</div>
     </div>
     <div class="nav-foot">
-      <div id="buildStamp" style="font-size:10px;line-height:1.5;opacity:.6;margin-bottom:6px">构建 2026-12-28 00:21:11 · 152eb6</div>
+      <div id="buildStamp" style="font-size:10px;line-height:1.5;opacity:.6;margin-bottom:6px">构建 2026-12-28 01:17:15 · dd7b18</div>
       <button class="linkbtn" id="btnReset">清空当前项目</button>
     </div>
   </aside>
@@ -25390,7 +25390,7 @@ sat/SAT.js:
       if (!$('#llmBase')) return;
       if (!j || j.error) { llmStatusText('桥接没有启动，或 /llm/status 不可用', true); return; }
       llmLastStatus = j;
-      llmServerManaged = !!(j.keyManagedByServer || (j.publicDemo && j.hasKey));
+      llmServerManaged = !!(j.keyManagedByServer || j.publicDemo);
       $('#llmBase').value = j.baseUrl || 'https://api.deepseek.com/v1';
       $('#llmModel').value = j.model || 'deepseek-chat';
       ready();
@@ -25405,7 +25405,7 @@ sat/SAT.js:
         const keyInput = $('#llmKey');
         if (keyInput) keyInput.placeholder = '服务端托管，无需填写';
         const limit = j.rateLimitPerHour ? ` · 限流 ${j.rateLimitPerHour} 次/小时` : '';
-        llmStatusText(`公开演示 · 服务端 Key 已就绪 · ${j.model || ''}${limit}`, false);
+        llmStatusText(j.hasKey ? `公开演示 · 服务端 Key 已就绪 · ${j.model || ''}${limit}` : '公开演示 · 服务端未配置 AI_API_KEY', !j.hasKey);
       } else {
         $('#studioConfig').open = !j.hasKey;
         llmStatusText(j.hasKey ? '已保存 Key · ' + (j.model || '') : '还没有 Key，填一个再测试', !j.hasKey);

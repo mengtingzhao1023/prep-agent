@@ -13,6 +13,17 @@ Node 桥接（读取 /etc/prep-agent.env 的 AI_API_KEY）
 DeepSeek API
 ```
 
+## 0. 不想自己维护服务器：Render 免费托管
+
+仓库根目录已准备 `Dockerfile` 和 `render.yaml`，适合直接连接 GitHub 部署：
+
+1. 在 Render 用 GitHub 账号登录，选择 **New → Blueprint**，连接 `mengtingzhao1023/prep-agent`。
+2. Render 读取 `render.yaml` 后，在控制台给 `AI_API_KEY` 填真实 Key（不要写进仓库）。
+3. 部署完成后拿到类似 `https://prep-agent-demo.onrender.com` 的 HTTPS 地址。
+4. 把该地址设置到 GitHub 仓库变量 `PREP_BRIDGE_URL`，重跑 Pages 工作流即可。
+
+免费实例长时间无访问会休眠，首次打开需要等它唤醒。
+
 ## 1. 服务器准备
 
 服务器需要 Node.js 20+、git、nginx。拉取仓库后不需要安装 npm 依赖（桥接只用 Node 内置模块）。
