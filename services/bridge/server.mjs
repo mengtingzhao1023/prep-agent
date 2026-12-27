@@ -288,11 +288,16 @@ function listProjects() {
   }).sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
 }
 
+function splitEnvList(value) {
+  return String(value || '').split(',').map(s => s.trim()).filter(Boolean);
+}
+
 function loadConfig() {
   const file = fs.existsSync(CONFIG) ? CONFIG : EXAMPLE;
   const raw = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
   const cfg = JSON.parse(raw);
   cfg._dir = __dirname;
+  cfg.host = process.env.HOST || cfg.host || '127.0.0.1';
   cfg.port = Number(process.env.PORT || cfg.port || 8787);
   cfg.comfyUrl = process.env.COMFY_URL || cfg.comfyUrl || '';
   cfg.apiPrefix = process.env.COMFY_API_PREFIX || cfg.apiPrefix || '';
@@ -302,9 +307,14 @@ function loadConfig() {
   }
   cfg.llm = cfg.llm || {};
   cfg.llm.baseUrl = process.env.LLM_BASE_URL || cfg.llm.baseUrl || 'https://api.deepseek.com/v1';
-  cfg.llm.apiKey = process.env.LLM_API_KEY || cfg.llm.apiKey || '';
+  cfg.llm.apiKey = process.env.LLM_API_KEY || process.env.AI_API_KEY || cfg.llm.apiKey || '';
   cfg.llm.model = process.env.LLM_MODEL || cfg.llm.model || 'deepseek-chat';
   cfg.llm.temperature = Number(cfg.llm.temperature ?? 0.2);
+  cfg.publicDemo = /^(1|true|yes)$/i.test(String(process.env.PUBLIC_DEMO || ''));
+  const allowedOrigins = splitEnvList(process.env.ALLOWED_ORIGINS);
+  cfg.allowedOrigins = allowedOrigins.length ? allowedOrigins : ['*'];
+  cfg.llmRateLimitPerHour = Math.max(1, Number(process.env.LLM_RATE_LIMIT_PER_HOUR || 60));
+  cfg.llmDailyRequests = Math.max(1, Number(process.env.LLM_DAILY_REQUESTS || 400));
   cfg._source = file;
   return cfg;
 }
@@ -419,15 +429,30 @@ for (const f of fs.readdirSync(RUNS_DIR)) {
   } catch {}
 }
 
+function applyCors(req, res) {
+  const origin = req.headers.origin || '';
+  const allowList = cfg.allowedOrigins || ['*'];
+  if (allowList.includes('*')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (origin && allowList.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+}
+
 function json(res, code, data) {
   const body = JSON.stringify(data, null, 2);
-  res.writeHead(code, {
+  const headers = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body),
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
-  });
+    'Content-Length': Buffer.byteLength(body)
+  };
+  for (const key of ['Access-Control-Allow-Origin', 'Access-Control-Allow-Headers', 'Access-Control-Allow-Methods', 'Vary']) {
+    const value = res.getHeader(key);
+    if (value) headers[key] = value;
+  }
+  res.writeHead(code, headers);
   res.end(body);
 }
 
@@ -457,7 +482,10 @@ function llmStatus() {
     hasKey: !!cfg.llm.apiKey,
     baseUrl: cfg.llm.baseUrl || '',
     model: cfg.llm.model || 'deepseek-chat',
-    temperature: cfg.llm.temperature ?? 0.2
+    temperature: cfg.llm.temperature ?? 0.2,
+    publicDemo: !!cfg.publicDemo,
+    keyManagedByServer: !!(cfg.publicDemo && cfg.llm.apiKey),
+    rateLimitPerHour: cfg.publicDemo ? cfg.llmRateLimitPerHour : null
   };
 }
 
@@ -779,20 +807,71 @@ async function llmChat(messages, maxTokens = 12000, temperature) {
   throw lastErr || new Error('LLM 请求失败');
 }
 
+const PUBLIC_LLM_POST_ROUTES = new Set([
+  '/llm/test', '/llm/production', '/llm/creative', '/llm/model-task',
+  '/llm/duration-plan', '/llm/prompt-review', '/llm/audit-suggest', '/llm/digest',
+  '/llm/adapt/plan', '/llm/adapt/episodes'
+]);
+
+function publicDemoAllows(req, pathname) {
+  if (req.method === 'GET' && (pathname === '/health' || pathname === '/llm/status')) return true;
+  return req.method === 'POST' && PUBLIC_LLM_POST_ROUTES.has(pathname);
+}
+
+const rateBuckets = new Map();
+let dailyRateKey = '';
+let dailyRateCount = 0;
+
+function clientIp(req) {
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return forwarded || String(req.headers['x-real-ip'] || '').trim() || req.socket.remoteAddress || 'unknown';
+}
+
+function consumePublicRateLimit(req, res) {
+  const now = Date.now();
+  const hour = Math.floor(now / 3600000);
+  const ip = clientIp(req);
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || bucket.hour !== hour) {
+    rateBuckets.set(ip, { hour, count: 1 });
+  } else if (bucket.count >= cfg.llmRateLimitPerHour) {
+    const retryAfter = Math.max(1, Math.ceil(((hour + 1) * 3600000 - now) / 1000));
+    res.setHeader('Retry-After', String(retryAfter));
+    json(res, 429, { error: `公开演示限流：每小时最多 ${cfg.llmRateLimitPerHour} 次 AI 请求，请稍后再试。`, retryAfterSec: retryAfter });
+    return false;
+  } else {
+    bucket.count++;
+  }
+  const day = new Date(now).toISOString().slice(0, 10);
+  if (dailyRateKey !== day) { dailyRateKey = day; dailyRateCount = 0; }
+  if (dailyRateCount >= cfg.llmDailyRequests) {
+    json(res, 429, { error: '公开演示今日 AI 请求额度已用完，请明天再试。' });
+    return false;
+  }
+  dailyRateCount++;
+  if (rateBuckets.size > 5000) {
+    for (const [k, v] of rateBuckets) if (v.hour !== hour) rateBuckets.delete(k);
+  }
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   const parts = url.pathname.split('/').filter(Boolean);
+  applyCors(req, res);
 
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
-    });
+    res.writeHead(204);
     return res.end();
   }
 
   try {
+    if (cfg.publicDemo) {
+      if (!publicDemoAllows(req, url.pathname)) {
+        return json(res, 403, { error: '公开演示模式未开放该接口', code: 'PUBLIC_DEMO_FORBIDDEN' });
+      }
+      if (req.method === 'POST' && url.pathname.startsWith('/llm/') && !consumePublicRateLimit(req, res)) return;
+    }
     if (req.method === 'GET' && url.pathname === '/health') {
       return json(res, 200, {
         ok: true,
@@ -1298,7 +1377,10 @@ const server = http.createServer(async (req, res) => {
       if (!fs.existsSync(file)) return json(res, 404, { error: 'file not found' });
       const ext = path.extname(file).toLowerCase();
       const type = ext === '.svg' ? 'image/svg+xml' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/png';
-      res.writeHead(200, { 'Content-Type': type, 'Access-Control-Allow-Origin': '*' });
+      const corsOrigin = res.getHeader('Access-Control-Allow-Origin');
+      const fileHeaders = { 'Content-Type': type };
+      if (corsOrigin) fileHeaders['Access-Control-Allow-Origin'] = String(corsOrigin);
+      res.writeHead(200, fileHeaders);
       return fs.createReadStream(file).pipe(res);
     }
 
@@ -1308,10 +1390,11 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(cfg.port, '127.0.0.1', () => {
-  console.log(`[bridge] http://127.0.0.1:${cfg.port}`);
+server.listen(cfg.port, cfg.host, () => {
+  console.log(`[bridge] http://${cfg.host}:${cfg.port}`);
   console.log(`[bridge] comfyUrl: ${cfg.comfyUrl || '(未配置)'}`);
   console.log(`[bridge] config: ${path.basename(cfg._source)}`);
+  if (cfg.publicDemo) console.log(`[bridge] publicDemo: on | origins: ${cfg.allowedOrigins.join(', ')} | rate: ${cfg.llmRateLimitPerHour}/h/ip, ${cfg.llmDailyRequests}/day`);
   if (!cfg.comfyUrl) console.log('[bridge] 未配置 comfyUrl：复制 config.example.json 为 config.json，或设置 COMFY_URL');
 });
 

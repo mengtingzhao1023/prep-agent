@@ -11,7 +11,24 @@
   const SEV_LABEL = { high: '高', mid: '中', low: '低' };
   const NAV_GROUP = { season: 'project', overview: 'project', script: 'create', audit: 'create', digest: 'create', characters: 'setup', scene: 'setup', assets: 'setup', art: 'setup', board: 'board', screenplay: 'board', render: 'render', expression: 'assets', presets: 'assets', export: 'deliver' };
   const PAGE_NAMES = { season: '全季', overview: '概览', script: '剧本', screenplay: '执行稿', audit: '评估', digest: '剧本理解', scene: '场景', characters: '人物', expression: '表情', presets: '镜头', board: '分镜', render: '生成台', assets: '资产库', art: '美术', export: '导出' };
-  const BRIDGE = 'http://127.0.0.1:8787';
+  const BRIDGE = (() => {
+    const clean = (v) => String(v || '').trim().replace(/\/+$/, '');
+    const valid = (v) => /^https?:\/\//i.test(v);
+    let fromQuery = '';
+    try { fromQuery = new URLSearchParams(location.search).get('bridge') || ''; } catch {}
+    if (valid(clean(fromQuery))) {
+      const url = clean(fromQuery);
+      try { localStorage.setItem('prep-agent/bridge-url', url); } catch {}
+      return url;
+    }
+    const fromWindow = clean(window.PREP_BRIDGE_URL || '');
+    if (valid(fromWindow)) return fromWindow;
+    try {
+      const saved = clean(localStorage.getItem('prep-agent/bridge-url') || '');
+      if (valid(saved)) return saved;
+    } catch {}
+    return 'http://127.0.0.1:8787';
+  })();
 
   let state = null;
   let COPY = [];
@@ -2725,12 +2742,24 @@
     return payload;
   }
 
+  let llmServerManaged = false;
+  let llmLastStatus = null;
+
   async function llmSaveConfig() {
+    if (llmServerManaged) return { ok: true, ...(llmLastStatus || {}) };
     const r = await fetch(BRIDGE + '/llm/config', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(llmFormPayload())
     });
     const j = await r.json();
+    if (r.status === 403 && j.code === 'PUBLIC_DEMO_FORBIDDEN') {
+      llmServerManaged = true;
+      try {
+        const status = await fetch(BRIDGE + '/llm/status').then(x => x.json());
+        if (status && !status.error) llmLastStatus = status;
+      } catch {}
+      return { ok: true, ...(llmLastStatus || {}) };
+    }
     if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
     return j;
   }
@@ -2743,7 +2772,10 @@
   function bridgeDownMsg(e) {
     const m = String(e?.message || e || '');
     if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(m)) {
-      return '画布无法连接本机桥接（127.0.0.1:8787）。请双击项目里的「启动预演室.cmd」，保留运行窗口。桥接已启动时，请检查浏览器的本地网络权限。无需重填密钥。';
+      const local = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/i.test(BRIDGE);
+      return local
+        ? `画布无法连接本机桥接（${BRIDGE}）。请双击项目里的「启动预演室.cmd」，保留运行窗口。桥接已启动时，请检查浏览器的本地网络权限。无需重填密钥。`
+        : `画布无法连接线上演示后端（${BRIDGE}）。请确认演示后端已启动、使用 HTTPS，并已把当前 GitHub Pages 域名加入后端 ALLOWED_ORIGINS。`;
     }
     return m;
   }
@@ -3106,18 +3138,34 @@
     fetch(BRIDGE + '/llm/status').then(r => r.json()).then(j => {
       if (!$('#llmBase')) return;
       if (!j || j.error) { llmStatusText('桥接没有启动，或 /llm/status 不可用', true); return; }
+      llmLastStatus = j;
+      llmServerManaged = !!(j.keyManagedByServer || (j.publicDemo && j.hasKey));
       $('#llmBase').value = j.baseUrl || 'https://api.deepseek.com/v1';
       $('#llmModel').value = j.model || 'deepseek-chat';
-      $('#studioConfig').open=!j.hasKey;
       ready();
-      llmStatusText(j.hasKey ? '已保存 Key · ' + (j.model || '') : '还没有 Key，填一个再测试', !j.hasKey);
+      if (llmServerManaged) {
+        $('#studioConfig').open = false;
+        const hint = $('#studioConfig .hint');
+        if (hint) hint.textContent = '线上演示由服务端托管 Key，密钥不会下发到浏览器；接口地址、模型与密钥只读。';
+        for (const id of ['#llmBase', '#llmModel', '#llmKey']) {
+          const input = $(id);
+          if (input) input.disabled = true;
+        }
+        const keyInput = $('#llmKey');
+        if (keyInput) keyInput.placeholder = '服务端托管，无需填写';
+        const limit = j.rateLimitPerHour ? ` · 限流 ${j.rateLimitPerHour} 次/小时` : '';
+        llmStatusText(`公开演示 · 服务端 Key 已就绪 · ${j.model || ''}${limit}`, false);
+      } else {
+        $('#studioConfig').open = !j.hasKey;
+        llmStatusText(j.hasKey ? '已保存 Key · ' + (j.model || '') : '还没有 Key，填一个再测试', !j.hasKey);
+      }
     }).catch(e => llmStatusText(bridgeDownMsg(e), true));
   }
 
   async function llmTest() {
     try {
       llmStatusText('测试中…');
-      const cfg = await llmSaveConfig();
+      const cfg = llmServerManaged ? { ...(llmLastStatus || {}) } : await llmSaveConfig();
       const r = await fetch(BRIDGE + '/llm/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);

@@ -9,6 +9,7 @@ const tests = [
   'services/bridge/test/lint-test.mjs',
   'services/bridge/test/micro-expression-test.mjs',
   'services/bridge/test/production-userflow-fixes-test.mjs',
+  'services/bridge/test/public-demo-test.mjs',
   'services/bridge/test/production-records-test.mjs',
   'services/bridge/test/revisions-test.mjs',
   'services/bridge/test/scene-state-test.mjs',

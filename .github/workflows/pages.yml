@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: '20'
       - name: Build single-file studio
+        env:
+          PREP_BRIDGE_URL: ${{ vars.PREP_BRIDGE_URL }}
         run: node build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -5,6 +5,7 @@
 - **在线展示**：[https://mengtingzhao1023.github.io/prep-agent/](https://mengtingzhao1023.github.io/prep-agent/)（打开即用，不需要 API Key）
 - **离线展示**：打开 `index.html` 或 `预演室_单文件版.html`，不配置任何 API Key 也能查看全季评估、分镜、人物设定、60 个微表情库、320 条镜头库与导出。
 - **在线能力（BYOK）**：想用 DeepSeek 理解档或 ComfyUI 出图时，使用**自己的 API Key / 自己的 ComfyUI 地址**，配置只保存在本地，不进入仓库。
+- **线上完整 AI 演示（服务端代理）**：部署 `services/bridge/server.mjs` 后，前端通过 `?bridge=https://你的后端域名` 连接；Key 只放服务端环境变量 `AI_API_KEY`，不会进入前端源码或浏览器请求。部署步骤见 [`deploy/README.md`](deploy/README.md)。
 - **作品集定位**：这是一个从 0 到 1 的 AI Agent / 产品工作台 case study，不是成熟的商业 SaaS。
 
 ![全季评估](docs/screenshots/season-audit.png)
@@ -60,6 +61,14 @@ cp config.example.json config.json
 - 其他字段保持示例默认即可
 
 `services/bridge/config.json` 已被 `.gitignore` 忽略。不要在 Issue、PR 或截图里贴出自己的 Key。
+
+### C. 线上完整 AI 展示（服务端托管 Key）
+
+GitHub Pages 只托管静态前端；如果希望别人打开 Pages 就能点通 AI 理解档，需要额外部署带 HTTPS 的 Node 后端：
+
+1. 按 [`deploy/README.md`](deploy/README.md) 在服务器上启动 `services/bridge/server.mjs`，把 Key 写入 `/etc/prep-agent.env`（`AI_API_KEY`）。
+2. 在 GitHub 仓库变量设置 `PREP_BRIDGE_URL=https://你的后端域名`，或直接打开 `https://mengtingzhao1023.github.io/prep-agent/?bridge=https://你的后端域名`。
+3. 服务器设置 `PUBLIC_DEMO=1`：只开放 AI 理解接口和状态查询，禁止前端修改模型配置、读取项目或使用 ComfyUI；并带按 IP 每小时限流与每日总请求上限。
 
 ## 快速开始
 
