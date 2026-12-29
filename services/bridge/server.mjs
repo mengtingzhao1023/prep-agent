@@ -1040,7 +1040,7 @@ const server = http.createServer(async (req, res) => {
         system = [
           '你是短剧剧本理解器，只输出一个 JSON 对象，不要 markdown、不要解释。',
           'schema 必须为 prep-agent/script-digest@2。',
-          '顶层字段只允许 premise, themes, characters, episodeMap。',
+          '顶层字段必须包含 schema（固定为 prep-agent/script-digest@2）以及 premise, themes, characters, episodeMap；除此之外不要输出其他字段。',
           'characters 最多 6 个；每个必须写 name, tier, arc, relationships, visualMotifs；tier 写 lead/support/background；arc ≤45 字、relationships ≤20 字、visualMotifs ≤25 字；直接写字符串，不要 {value,...}。',
           'relationships 只写人物关系（如「母女；上下级」），不写剧情、不写情绪。',
           `episodeMap 必须是数组，长度 ${epCount}：[{"episode":1,"function":"第1集...","turn":"..."},...]；function/turn 各 ≤20 字；每个 episode 只写 episode/function/turn 三个键，不要 evidence/confidence。每集必须写该集实际发生的事，禁止复制上一集。`,
