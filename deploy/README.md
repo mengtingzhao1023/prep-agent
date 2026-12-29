@@ -15,7 +15,7 @@
         ▼
 ECS Nginx
   ├─ /              → /opt/prep-agent/site（单文件前端，同域请求 /llm/*）
-  └─ /llm/、/health → 127.0.0.1:8787（Node 桥接）
+  └─ /llm/、/health → 127.0.0.1:8788（Node 桥接）
                             │  读取 /etc/prep-agent.env 的 AI_API_KEY
                             ▼
                          DeepSeek API
@@ -93,7 +93,16 @@ curl -s https://prep.example.com/llm/status
 # 期望返回 JSON，hasKey=true，且不含任何 apiKey 字段
 ```
 
-打开 `https://prep.example.com`，点「载入示例」→「分析并制作资产」，模型区应显示“公开演示 · 服务端 Key 已就绪”。
+当前 ECS（尚未绑定域名）实际用 IP + 8787 端口联调：
+
+```text
+http://47.107.100.152:8787/           → 同域前端
+http://47.107.100.152:8787/llm/status → Nginx 反代 127.0.0.1:8788
+```
+
+即 Nginx 同时监听 8787 和 80，Node 后端监听 8788；安全组需放行 8787（或后续域名 HTTPS 的 80/443）。
+
+打开 `https://prep.example.com` 或当前联调地址，点「载入示例」→「分析并制作资产」，模型区应显示“公开演示 · 服务端 Key 已就绪”。
 
 ## 可选：只把后端给 GitHub Pages 用
 

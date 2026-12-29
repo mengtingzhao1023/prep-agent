@@ -3,6 +3,7 @@
 面向 AI 短剧制作的预演工作台：把一部短剧的季、集、场、镜、关键帧和资产生命周期放进同一块画布，先判断整季和单集能不能拍，再由人确认后生成分镜提示词、送进 ComfyUI，并把出图结果挂回原镜头。
 
 - **在线展示**：[https://mengtingzhao1023.github.io/prep-agent/](https://mengtingzhao1023.github.io/prep-agent/)（打开即用，不需要 API Key）
+- **ECS 同域演示（前端 + Node 后端，服务端 Key）**：[http://47.107.100.152:8787/](http://47.107.100.152:8787/)（当前为 IP HTTP 联调地址，绑定域名后切 HTTPS）
 - **离线展示**：打开 `index.html` 或 `预演室_单文件版.html`，不配置任何 API Key 也能查看全季评估、分镜、人物设定、60 个微表情库、320 条镜头库与导出。
 - **在线能力（BYOK）**：想用 DeepSeek 理解档或 ComfyUI 出图时，使用**自己的 API Key / 自己的 ComfyUI 地址**，配置只保存在本地，不进入仓库。
 - **线上完整 AI 演示（服务端代理）**：部署 `services/bridge/server.mjs` 后，前端通过 `?bridge=https://你的后端域名` 连接；Key 只放服务端环境变量 `AI_API_KEY`，不会进入前端源码或浏览器请求。部署步骤见 [`deploy/README.md`](deploy/README.md)。
